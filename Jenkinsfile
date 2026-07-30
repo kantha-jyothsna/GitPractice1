@@ -1,18 +1,30 @@
 pipeline {
+
     agent any
 
+    environment {
+        APP_NAME = "GitPractice1"
+        ENVIRONMENT = "Development"
+    }
+
     stages {
-        stage('Verify Workspace') {
+
+        stage('Print Variables') {
+
             steps {
-                echo "Pipeline Started"
+
+                echo "Application Name: ${APP_NAME}"
+                echo "Environment: ${ENVIRONMENT}"
 
                 sh '''
-                pwd
-                ls -la
+                echo "Application Name: $APP_NAME"
+                echo "Environment: $ENVIRONMENT"
                 '''
 
-                echo "Pipeline Completed"
             }
+
         }
+
     }
+
 }
